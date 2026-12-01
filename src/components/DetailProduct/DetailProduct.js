@@ -150,7 +150,8 @@ export function DetailProduct(props) {
       .map(([k, v]) => `${k}: ${v}`)
       .join(", ");
     const itemLabel = attrSummary ? `${name} (${attrSummary})` : name;
-    const message = `¡Hola! Me interesa este producto de su catálogo web: *${itemLabel}* (Ref: ${code}) con precio de *${formatCurrency(displayPrice)}*. ¿Está disponible?`;
+    const pricePart = displayPrice > 0 ? ` con precio de *${formatCurrency(displayPrice)}*` : "";
+    const message = `¡Hola! Me interesa este producto de su catálogo web: *${itemLabel}* (Ref: ${code})${pricePart}. ¿Está disponible?`;
 
     const phone = items[selectedItem || 0] || items[0];
     if (phone) {
@@ -175,7 +176,8 @@ export function DetailProduct(props) {
       .map(([k, v]) => `${k}: ${v}`)
       .join(", ");
     const itemLabel = attrSummary ? `${name} (${attrSummary})` : name;
-    const message = `¡Hola! Me interesa este producto de su catálogo web: *${itemLabel}* (Ref: ${code}) con precio de *${formatCurrency(displayPrice)}*. ¿Está disponible?`;
+    const pricePart = displayPrice > 0 ? ` con precio de *${formatCurrency(displayPrice)}*` : "";
+    const message = `¡Hola! Me interesa este producto de su catálogo web: *${itemLabel}* (Ref: ${code})${pricePart}. ¿Está disponible?`;
     const link = generateWhatsAppLink(phone, message);
     window.open(link, "_blank", "noopener,noreferrer");
     toggleContactModal();
@@ -189,7 +191,7 @@ export function DetailProduct(props) {
         : "";
     const shareData = {
       title: `${name} | ${UVA_CONFIG.STORE_NAME}`,
-      text: `Mira este producto en ${UVA_CONFIG.STORE_NAME}: ${name} por ${formatCurrency(displayPrice)}`,
+      text: displayPrice > 0 ? `Mira este producto en ${UVA_CONFIG.STORE_NAME}: ${name} por ${formatCurrency(displayPrice)}` : `Mira este producto en ${UVA_CONFIG.STORE_NAME}: ${name}`,
       url: shareUrl,
     };
 
